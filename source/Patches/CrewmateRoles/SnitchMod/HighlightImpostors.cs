@@ -17,7 +17,7 @@ namespace TownOfUsEdited.CrewmateRoles.SnitchMod
             {
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     var role = Role.GetRole(player);
                     var flag = PlayerControl.LocalPlayer.Is(Faction.Madmates);
                     var flag2 = !PlayerControl.LocalPlayer.Data.IsDead || !CustomGameOptions.DeadSeeRoles;

@@ -139,7 +139,7 @@ namespace TownOfUsEdited.Roles
                 else
                 {
                     HudManager.Instance.Chat.gameObject.SetActive(true);
-                    MeetingHud.Instance.amDead = false;
+                    MeetingHud.Instance.hasForegroundForDeadBeenSet = false;
                     MeetingHud.Instance.SkipVoteButton.AmDead = false;
                     MeetingHud.Instance.Glass.sprite = default;
                     MeetingHud.Instance.Glass.color = Palette.White;

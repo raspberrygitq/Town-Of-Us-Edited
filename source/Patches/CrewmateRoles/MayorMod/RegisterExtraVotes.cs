@@ -24,26 +24,26 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
                 var playerVoteArea = __instance.playerStates[i];
                 if (!playerVoteArea.DidVote
                     || playerVoteArea.AmDead
-                    || playerVoteArea.VotedFor == PlayerVoteArea.MissedVote
-                    || playerVoteArea.VotedFor == PlayerVoteArea.DeadVote) continue;
+                    || playerVoteArea.VotedForId == PlayerVoteArea.MissedVote
+                    || playerVoteArea.VotedForId == PlayerVoteArea.DeadVote) continue;
 
-                var player = Utils.PlayerById(playerVoteArea.TargetPlayerId);
+                var player = Utils.PlayerById(playerVoteArea.PlayerId);
                 if (player.Is(RoleEnum.Mayor))
                 {
                     var mayor = Role.GetRole<Mayor>(player);
                     if (mayor.Revealed)
                     {
-                        if (dictionary.TryGetValue(playerVoteArea.VotedFor, out var num2))
-                            dictionary[playerVoteArea.VotedFor] = num2 + 2;
+                        if (dictionary.TryGetValue(playerVoteArea.VotedForId, out var num2))
+                            dictionary[playerVoteArea.VotedForId] = num2 + 2;
                         else
-                            dictionary[playerVoteArea.VotedFor] = 2;
+                            dictionary[playerVoteArea.VotedForId] = 2;
                     }
                 }
 
-                if (dictionary.TryGetValue(playerVoteArea.VotedFor, out var num))
-                    dictionary[playerVoteArea.VotedFor] = num + 1;
+                if (dictionary.TryGetValue(playerVoteArea.VotedForId, out var num))
+                    dictionary[playerVoteArea.VotedForId] = num + 1;
                 else
-                    dictionary[playerVoteArea.VotedFor] = 1;
+                    dictionary[playerVoteArea.VotedForId] = 1;
             }
 
             dictionary.MaxPair(out var tie);
@@ -53,17 +53,17 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
                 {
                     if (!player.DidVote
                         || player.AmDead
-                        || player.VotedFor == PlayerVoteArea.MissedVote
-                        || player.VotedFor == PlayerVoteArea.DeadVote) continue;
+                        || player.VotedForId == PlayerVoteArea.MissedVote
+                        || player.VotedForId == PlayerVoteArea.DeadVote) continue;
 
                     var modifiers = Modifier.GetModifiers(player);
                     if (modifiers == null || modifiers.Length == 0) continue;
                     if (modifiers.Any(x => x.ModifierType == ModifierEnum.Tiebreaker))
                     {
-                        if (dictionary.TryGetValue(player.VotedFor, out var num))
-                            dictionary[player.VotedFor] = num + 1;
+                        if (dictionary.TryGetValue(player.VotedForId, out var num))
+                            dictionary[player.VotedForId] = num + 1;
                         else
-                            dictionary[player.VotedFor] = 1;
+                            dictionary[player.VotedForId] = 1;
                     }
                 }
 
@@ -110,7 +110,7 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
 
                         if (playerInfo == null)
                         {
-                            Debug.LogError(string.Format("Couldn't find player info for voter: {0}",
+                            Error(string.Format("Couldn't find player info for voter: {0}",
                                 voteState.VoterId));
                         }
                         else if (i == 0 && voteState.SkippedVote)
@@ -118,7 +118,7 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
                             __instance.BloopAVoteIcon(playerInfo, amountOfSkippedVoters, __instance.SkippedVoting.transform);
                             amountOfSkippedVoters++;
                         }
-                        else if (voteState.VotedForId == playerVoteArea.TargetPlayerId)
+                        else if (voteState.VotedForId == playerVoteArea.PlayerId)
                         {
                             __instance.BloopAVoteIcon(playerInfo, allNums[i], playerVoteArea.transform);
                             allNums[i]++;
@@ -132,7 +132,7 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
                                 {
                                     if (playerInfo == null)
                                     {
-                                        Debug.LogError(string.Format("Couldn't find player info for voter: {0}",
+                                        Error(string.Format("Couldn't find player info for voter: {0}",
                                             voteState.VoterId));
                                     }
                                     else if (i == 0 && voteState.SkippedVote)
@@ -142,7 +142,7 @@ namespace TownOfUsEdited.CrewmateRoles.MayorMod
                                         amountOfSkippedVoters++;
                                         amountOfSkippedVoters++;
                                     }
-                                    else if (voteState.VotedForId == playerVoteArea.TargetPlayerId)
+                                    else if (voteState.VotedForId == playerVoteArea.PlayerId)
                                     {
                                         __instance.BloopAVoteIcon(playerInfo, allNums[i], playerVoteArea.transform);
                                         __instance.BloopAVoteIcon(playerInfo, allNums[i], playerVoteArea.transform);

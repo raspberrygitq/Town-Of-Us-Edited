@@ -59,20 +59,20 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
             PlayerControl swapPlayer2 = null;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
-                if (player.PlayerId == SwapVotes.Swap1.TargetPlayerId) swapPlayer1 = player;
-                if (player.PlayerId == SwapVotes.Swap2.TargetPlayerId) swapPlayer2 = player;
+                if (player.PlayerId == SwapVotes.Swap1.PlayerId) swapPlayer1 = player;
+                if (player.PlayerId == SwapVotes.Swap2.PlayerId) swapPlayer2 = player;
             }
             if (swapPlayer1.Data.IsDead || swapPlayer1.Data.Disconnected ||
                 swapPlayer2.Data.IsDead || swapPlayer2.Data.Disconnected) return self;
 
             var swap1 = 0;
-            if (self.TryGetValue(SwapVotes.Swap1.TargetPlayerId, out var value)) swap1 = value;
+            if (self.TryGetValue(SwapVotes.Swap1.PlayerId, out var value)) swap1 = value;
 
             var swap2 = 0;
-            if (self.TryGetValue(SwapVotes.Swap2.TargetPlayerId, out var value2)) swap2 = value2;
+            if (self.TryGetValue(SwapVotes.Swap2.PlayerId, out var value2)) swap2 = value2;
 
-            self[SwapVotes.Swap2.TargetPlayerId] = swap1;
-            self[SwapVotes.Swap1.TargetPlayerId] = swap2;
+            self[SwapVotes.Swap2.PlayerId] = swap1;
+            self[SwapVotes.Swap1.PlayerId] = swap2;
 
             return self;
         }
@@ -113,7 +113,7 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
 
                 if (SwapVotes.Swap1 == null || SwapVotes.Swap2 == null) return true;
 
-                Utils.Rpc(CustomRPC.SetSwaps, SwapVotes.Swap1.TargetPlayerId, SwapVotes.Swap2.TargetPlayerId);
+                Utils.Rpc(CustomRPC.SetSwaps, SwapVotes.Swap1.PlayerId, SwapVotes.Swap2.PlayerId);
                 return true;
             }
         }
@@ -126,7 +126,7 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
                 if (playerVoteArea.AmDead || playerVoteArea.DidVote)
                     return true;
 
-                var playerInfo = GameData.Instance.GetPlayerById(playerVoteArea.TargetPlayerId);
+                var playerInfo = GameData.Instance.GetPlayerById(playerVoteArea.PlayerId);
                 if (playerInfo == null)
                     return true;
 
@@ -134,8 +134,8 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
 
                 if (playerControl.Is(AbilityEnum.Assassin) && playerInfo.IsDead)
                 {
-                    playerVoteArea.VotedFor = PlayerVoteArea.DeadVote;
-                    playerVoteArea.SetDead(false, true);
+                    playerVoteArea.VotedForId = PlayerVoteArea.DeadVote;
+                    playerVoteArea.SetDead(true);
                     return true;
                 }
 
@@ -157,12 +157,12 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
                         var playerVoteArea = __instance.playerStates[i];
                         array[i] = new MeetingHud.VoterState
                         {
-                            VoterId = playerVoteArea.TargetPlayerId,
-                            VotedForId = playerVoteArea.VotedFor
+                            VoterId = playerVoteArea.PlayerId,
+                            VotedForId = playerVoteArea.VotedForId
                         };
                     }
 
-                    __instance.RpcVotingComplete(array, exiled, tie);
+                    __instance.RpcVotingComplete(array, exiled, tie, false, 0);
                 }
 
                 return false;

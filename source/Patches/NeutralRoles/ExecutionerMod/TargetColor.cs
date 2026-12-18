@@ -22,7 +22,7 @@ namespace TownOfUsEdited.NeutralRoles.ExecutionerMod
         private static void UpdateMeeting(MeetingHud __instance, Executioner role)
         {
             foreach (var player in __instance.playerStates)
-                if (player.TargetPlayerId == role.target.PlayerId)
+                if (player.PlayerId == role.target.PlayerId)
                     player.NameText.color = Color.black;
         }
 

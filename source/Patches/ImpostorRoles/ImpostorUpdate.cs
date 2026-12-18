@@ -91,9 +91,9 @@ namespace TownOfUsEdited.ImpostorRoles.ImpostorMod
             var imps = PlayerControl.AllPlayerControls.ToArray().Where(x => x.Is(Faction.Impostors) || x.Is(Faction.Madmates)).ToList();
             foreach (PlayerVoteArea pva in __instance.playerStates)
             {
-                if (imps.Any(x => x.PlayerId == pva.TargetPlayerId) && (PlayerControl.LocalPlayer.Data.IsImpostor() || PlayerControl.LocalPlayer.Is(Faction.Madmates)))
+                if (imps.Any(x => x.PlayerId == pva.PlayerId) && (PlayerControl.LocalPlayer.Data.IsImpostor() || PlayerControl.LocalPlayer.Is(Faction.Madmates)))
                 {
-                    if (pva.TargetPlayerId != PlayerControl.LocalPlayer.PlayerId && !CustomGameOptions.ImpostorSeeRoles)
+                    if (pva.PlayerId != PlayerControl.LocalPlayer.PlayerId && !CustomGameOptions.ImpostorSeeRoles)
                     {
                         pva.NameText.text = "<color=#FF0000>" + pva.NameText.text + "</color>";
                     }

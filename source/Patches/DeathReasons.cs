@@ -13,7 +13,7 @@ namespace TownOfUsEdited.Patches
             {
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     if (player.Data.IsDead && ((Utils.ShowDeadBodies && CustomGameOptions.DeadSeeRoles) || PlayerControl.LocalPlayer.Is(ModifierEnum.Scientist)))
                     {
                         var role = Role.GetRole(player);

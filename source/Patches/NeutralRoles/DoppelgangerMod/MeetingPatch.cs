@@ -23,7 +23,7 @@ namespace TownOfUsEdited.NeutralRoles.DoppelgangerMod
                 {
                     foreach (var state in __instance.playerStates)
                     {
-                        if (player.PlayerId == state.TargetPlayerId && role.Player != null
+                        if (player.PlayerId == state.PlayerId && role.Player != null
                         && !role.Player.Data.Disconnected)
                         {
                             if (player == role.Player && role.TransformedPlayer != null && !player.Data.IsDead)

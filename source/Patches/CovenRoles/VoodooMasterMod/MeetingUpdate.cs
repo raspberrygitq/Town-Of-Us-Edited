@@ -21,11 +21,11 @@ namespace TownOfUsEdited.CovenRoles.VoodooMasterModMod
                     {
                         votearea.Buttons.SetActive(false);
                     }
-                    if (__instance.state == MeetingHud.VoteStates.NotVoted)
+                    if (__instance.state == MeetingHud.MeetingStates.NotVoted)
                     {
                         if (__instance.lastSecond == 1 && role.Voted && !MeetingHud.Instance.DidVote(PlayerControl.LocalPlayer.PlayerId))
                         {
-                            __instance.CmdCastVote(PlayerControl.LocalPlayer.PlayerId, role.VotedFor);
+                            __instance.CmdCastVote(PlayerControl.LocalPlayer.PlayerId, role.VotedForId);
                         }
                     }
                 }
@@ -46,7 +46,7 @@ namespace TownOfUsEdited.CovenRoles.VoodooMasterModMod
                 {
                     System.Console.WriteLine("Voodoo Voted!");
                     role.Voted = true;
-                    role.VotedFor = suspectPlayerId;
+                    role.VotedForId = suspectPlayerId;
                 }
             }
         }

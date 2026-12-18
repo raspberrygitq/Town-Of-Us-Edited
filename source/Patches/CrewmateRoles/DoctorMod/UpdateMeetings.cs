@@ -63,8 +63,8 @@ namespace TownOfUsEdited.CrewmateRoles.DoctorMod
                     {
                         if (!player.Data.IsDead && (AmongUsClient.Instance.GameState == InnerNet.InnerNetClient.GameStates.Started || AmongUsClient.Instance.NetworkMode == NetworkModes.FreePlay))
                         {
-                            var playerState = __instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == player.PlayerId);
-                            if (__instance.state == MeetingHud.VoteStates.NotVoted && !playerState.DidVote)
+                            var playerState = __instance.playerStates.FirstOrDefault(x => x.PlayerId == player.PlayerId);
+                            if (__instance.state == MeetingHud.MeetingStates.NotVoted && !playerState.DidVote)
                             {
                                 playerState.SetVote(252);
                                 if (player == PlayerControl.LocalPlayer) __instance.Confirm(252);

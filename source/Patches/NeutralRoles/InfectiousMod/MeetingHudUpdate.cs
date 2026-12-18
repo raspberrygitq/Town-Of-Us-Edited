@@ -16,7 +16,7 @@ namespace TownOfUsEdited.NeutralRoles.InfectiousMod
             var role = (Infectious)_role;
             foreach (var state in __instance.playerStates)
             {
-                var targetId = state.TargetPlayerId;
+                var targetId = state.PlayerId;
                 var playerData = Utils.PlayerById(targetId)?.Data;
                 var player = Utils.PlayerById(targetId);
                 var playerRole = Role.GetRole(player);

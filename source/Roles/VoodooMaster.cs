@@ -23,7 +23,7 @@ namespace TownOfUsEdited.Roles
         public float Cooldown;
         public bool coolingDown => Cooldown > 0f;
         public bool Voted;
-        public byte VotedFor;
+        public byte VotedForId;
         public KillButton VoodooButton
         {
             get => _voodooButton;

@@ -46,7 +46,7 @@ namespace TownOfUsEdited.NeutralRoles.JesterMod
                 Utils.Rpc(CustomRPC.SetDeathReason, player.PlayerId, (byte)DeathReasons.Guessed);
                 role.PauseEndCrit = true;
 
-                byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.TargetPlayerId).Is(RoleEnum.Pestilence) && x.VotedFor == player.PlayerId).Select(x => x.TargetPlayerId).ToArray();
+                byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.PlayerId).Is(RoleEnum.Pestilence) && x.VotedForId == player.PlayerId).Select(x => x.PlayerId.Value).ToArray();
                 var pk = new PlayerMenu((x) =>
                 {
                     Utils.RpcMultiMurderPlayer(player, x);

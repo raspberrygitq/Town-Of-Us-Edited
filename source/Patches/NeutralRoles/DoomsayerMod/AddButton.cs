@@ -16,7 +16,7 @@ namespace TownOfUsEdited.NeutralRoles.DoomsayerMod
         private static bool IsExempt(PlayerVoteArea voteArea)
         {
             if (voteArea.AmDead) return true;
-            var player = Utils.PlayerById(voteArea.TargetPlayerId);
+            var player = Utils.PlayerById(voteArea.PlayerId);
             if (player.IsJailed()) return true;
             if (
                     player == null ||
@@ -30,7 +30,7 @@ namespace TownOfUsEdited.NeutralRoles.DoomsayerMod
 
         public static void GenButton(Doomsayer role, PlayerVoteArea voteArea)
         {
-            var targetId = voteArea.TargetPlayerId;
+            var targetId = voteArea.PlayerId;
             if (IsExempt(voteArea))
             {
                 role.Buttons[targetId] = (null, null, null, null);
@@ -100,8 +100,8 @@ namespace TownOfUsEdited.NeutralRoles.DoomsayerMod
         {
             void Listener()
             {
-                if (MeetingHud.Instance.state == MeetingHud.VoteStates.Discussion) return;
-                var currentGuess = role.Guesses[voteArea.TargetPlayerId];
+                if (MeetingHud.Instance.state == MeetingHud.MeetingStates.Discussion) return;
+                var currentGuess = role.Guesses[voteArea.PlayerId.Value];
                 var guessIndex = currentGuess == "None"
                     ? -1
                     : role.PossibleGuesses.IndexOf(currentGuess);
@@ -116,7 +116,7 @@ namespace TownOfUsEdited.NeutralRoles.DoomsayerMod
                         guessIndex = role.PossibleGuesses.Count - 1;
                 }
 
-                var newGuess = role.Guesses[voteArea.TargetPlayerId] = role.PossibleGuesses[guessIndex];
+                var newGuess = role.Guesses[voteArea.PlayerId.Value] = role.PossibleGuesses[guessIndex];
 
                 nameText.text = newGuess == "None"
                     ? "Guess"
@@ -131,10 +131,10 @@ namespace TownOfUsEdited.NeutralRoles.DoomsayerMod
             void Listener()
             {
                 if (
-                    MeetingHud.Instance.state == MeetingHud.VoteStates.Discussion ||
+                    MeetingHud.Instance.state == MeetingHud.MeetingStates.Discussion ||
                     IsExempt(voteArea) || PlayerControl.LocalPlayer.Data.IsDead
                 ) return;
-                var targetId = voteArea.TargetPlayerId;
+                var targetId = voteArea.PlayerId;
                 var currentGuess = role.Guesses[targetId];
                 if (currentGuess == "None") return;
 

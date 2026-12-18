@@ -12,9 +12,9 @@ namespace TownOfUsEdited.CrewmateRoles.JailorMod
         public static void UpdateButton(Jailor role, MeetingHud __instance)
         {
             var skip = __instance.SkipVoteButton;
-            role.Jailed.gameObject.SetActive(!PlayerControl.LocalPlayer.Data.IsDead && !skip.voteComplete && !role.Player.IsJailed() && role.CanJail
+            role.Jailed.gameObject.SetActive(!PlayerControl.LocalPlayer.Data.IsDead && !skip.VoteComplete && !role.Player.IsJailed() && role.CanJail
             && role.JailedPlayer != null);
-            role.Jailed.voteComplete = skip.voteComplete;
+            role.Jailed.VoteComplete = skip.VoteComplete;
             role.Jailed.GetComponent<SpriteRenderer>().enabled = skip.GetComponent<SpriteRenderer>().enabled;
             role.Jailed.GetComponent<SpriteRenderer>().color = Patches.Colors.Jailor;
             role.Jailed.GetComponentsInChildren<TextMeshPro>()[0].text = "Execute";
@@ -33,7 +33,7 @@ namespace TownOfUsEdited.CrewmateRoles.JailorMod
                     {
                         foreach (var voteArea in __instance.playerStates)
                         {
-                            if (jailor.JailedPlayer.PlayerId == voteArea.TargetPlayerId)
+                            if (jailor.JailedPlayer.PlayerId == voteArea.PlayerId)
                             {
                                 GenCell(jailor, voteArea);
                             }
@@ -43,7 +43,7 @@ namespace TownOfUsEdited.CrewmateRoles.JailorMod
                             var skip = __instance.SkipVoteButton;
                             jailor.Jailed = Object.Instantiate(skip, skip.transform.parent);
                             jailor.Jailed.Parent = __instance;
-                            jailor.Jailed.SetTargetPlayerId(251);
+                            jailor.Jailed.SetPlayerId(251);
                             jailor.Jailed.transform.localPosition = skip.transform.localPosition +
                                                                 new Vector3(0f, -0.17f, 0f);
                             skip.transform.localPosition += new Vector3(0f, 0.20f, 0f);
@@ -114,7 +114,7 @@ namespace TownOfUsEdited.CrewmateRoles.JailorMod
                 if (jailRole.Jailed == null) return;
                 switch (__instance.state)
                 {
-                    case MeetingHud.VoteStates.Discussion:
+                    case MeetingHud.MeetingStates.Discussion:
                         if (__instance.discussionTimer < GameOptionsManager.Instance.currentNormalGameOptions.DiscussionTime)
                         {
                             jailRole.Jailed.SetDisabled();

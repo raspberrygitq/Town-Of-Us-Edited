@@ -26,9 +26,13 @@ namespace TownOfUsEdited
     [BepInIncompatibility("MalumMenu")]
     public class TownOfUsEdited : BasePlugin
     {
-        public static string DataPath => Path.GetFullPath("edited_presets", Application.persistentDataPath);
+        public static bool IsMobile => Constants.GetPlatformType() is Platforms.Android or Platforms.IPhone;
+        public static string StarlightPath => Environment.GetEnvironmentVariable("STAR_DATA_PATH")!;
+        public static string DataPath => Path.GetFullPath(
+            "reactivated_presets", IsMobile ? StarlightPath : Application.persistentDataPath
+        );
         public const string Id = "com.lekillerdesgames.townofusedited";
-        public const string VersionString = "3.1.0";
+        public const string VersionString = "3.2.0";
         public static Version Version = Version.Parse(VersionString);
         public const string VersionTag = "<color=#00F0FF></color>";
 
@@ -318,6 +322,7 @@ namespace TownOfUsEdited
 
             SubmergedCompatibility.Initialize();
             IL2CPPChainloader.Instance.Finished += LevelImpostorCompatibility.Initialize; // LI has a circular dependency on TOU, so we need to wait for LI to finish loading before we can initialize it
+            IL2CPPChainloader.Instance.Finished += CosmeticsHandler.InitCorsac;
 
             ServerManager.DefaultRegions = new Il2CppReferenceArray<IRegionInfo>(new IRegionInfo[0]);
         }

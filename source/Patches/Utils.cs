@@ -2292,7 +2292,7 @@ namespace TownOfUsEdited
             {
                 if (list2.Count == 0)
                 {
-                    Debug.LogWarning("Not enough common tasks");
+                    Warning("Not enough common tasks");
                     break;
                 }
                 int index = list2.RandomIdx<NormalPlayerTask>();
@@ -2310,7 +2310,7 @@ namespace TownOfUsEdited
             {
                 if (list3.Count == 0)
                 {
-                    Debug.LogWarning("Not enough long tasks");
+                    Warning("Not enough long tasks");
                     break;
                 }
                 int index = list3.RandomIdx<NormalPlayerTask>();
@@ -2328,7 +2328,7 @@ namespace TownOfUsEdited
             {
                 if (list4.Count == 0)
                 {
-                    Debug.LogWarning("Not enough short tasks");
+                    Warning("Not enough short tasks");
                     break;
                 }
                 int index = list4.RandomIdx<NormalPlayerTask>();

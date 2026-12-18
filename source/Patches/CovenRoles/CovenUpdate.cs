@@ -130,7 +130,7 @@ namespace TownOfUsEdited.CovenRoles.CovenMod
             var covens = PlayerControl.AllPlayerControls.ToArray().Where(x => x.Is(Faction.Coven)).ToList();
             foreach (PlayerVoteArea pva in __instance.playerStates)
             {
-                if (covens.Any(x => x.PlayerId == pva.TargetPlayerId))
+                if (covens.Any(x => x.PlayerId == pva.PlayerId))
                 {
                     pva.NameText.text = "<color=#bf5fff>" + pva.NameText.text + "</color>";
                 }

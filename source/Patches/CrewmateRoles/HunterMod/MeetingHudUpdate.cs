@@ -17,7 +17,7 @@ namespace TownOfUsEdited.CrewmateRoles.HunterMod
             var role = (Hunter)_role;
             foreach (var state in __instance.playerStates)
             {
-                var player = Utils.PlayerById(state.TargetPlayerId);
+                var player = Utils.PlayerById(state.PlayerId);
                 var playerData = player?.Data;
                 if (playerData == null || playerData.Disconnected)
                 {

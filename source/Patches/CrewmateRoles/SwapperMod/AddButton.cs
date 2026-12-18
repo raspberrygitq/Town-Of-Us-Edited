@@ -13,7 +13,7 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
         private static bool IsExempt(PlayerVoteArea voteArea)
         {
             if (voteArea.AmDead) return true;
-            var player = Utils.PlayerById(voteArea.TargetPlayerId);
+            var player = Utils.PlayerById(voteArea.PlayerId);
             if (player.IsJailed()) return true;
             if (
                     player == null ||
@@ -25,7 +25,7 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
 
         public static void GenButton(Swapper role, PlayerVoteArea voteArea)
         {
-            var targetId = voteArea.TargetPlayerId;
+            var targetId = voteArea.PlayerId;
             if (IsExempt(voteArea))
             {
                 role.Buttons.Add(null);
@@ -101,7 +101,7 @@ namespace TownOfUsEdited.CrewmateRoles.SwapperMod
                     return;
                 }
 
-                Utils.Rpc(CustomRPC.SetSwaps, SwapVotes.Swap1.TargetPlayerId, SwapVotes.Swap2.TargetPlayerId);
+                Utils.Rpc(CustomRPC.SetSwaps, SwapVotes.Swap1.PlayerId, SwapVotes.Swap2.PlayerId);
             }
 
             return Listener;

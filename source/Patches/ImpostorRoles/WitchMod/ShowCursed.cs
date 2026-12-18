@@ -14,9 +14,9 @@ namespace TownOfUsEdited.ImpostorRoles.WitchMod
             if (!role.Player.Data.IsDead && cursed != null)
                 foreach (PlayerVoteArea pva in __instance.playerStates)
                 {
-                    if (cursed.Any(x => x == pva.TargetPlayerId))
+                    if (cursed.Any(x => x == pva.PlayerId))
                     {
-                        var player = Utils.PlayerById(pva.TargetPlayerId);
+                        var player = Utils.PlayerById(pva.PlayerId);
                         if (!player.Data.IsDead)
                             pva.NameText.text = "<color=#FF0000>† </color>" + pva.NameText.text;
                     }

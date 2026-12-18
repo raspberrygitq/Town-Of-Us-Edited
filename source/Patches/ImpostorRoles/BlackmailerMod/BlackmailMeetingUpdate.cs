@@ -38,7 +38,7 @@ namespace TownOfUsEdited.ImpostorRoles.BlackmailerMod
                         }
                         if (role.Blackmailed != null && !role.Blackmailed.Data.IsDead && role.CanSeeBlackmailed(PlayerControl.LocalPlayer.PlayerId))
                         {
-                            var playerState = __instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == role.Blackmailed.PlayerId);
+                            var playerState = __instance.playerStates.FirstOrDefault(x => x.PlayerId == role.Blackmailed.PlayerId);
 
                             playerState.XMark.gameObject.SetActive(true);
                             if (PrevXMark == null) PrevXMark = playerState.XMark.sprite;
@@ -89,8 +89,8 @@ namespace TownOfUsEdited.ImpostorRoles.BlackmailerMod
                         blackmailed.Add(role.Blackmailed);
                         if (!role.Blackmailed.Data.IsDead)
                         {
-                            var playerState = __instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == role.Blackmailed.PlayerId);
-                            if (__instance.state == MeetingHud.VoteStates.NotVoted && !playerState.DidVote &&
+                            var playerState = __instance.playerStates.FirstOrDefault(x => x.PlayerId == role.Blackmailed.PlayerId);
+                            if (__instance.state == MeetingHud.MeetingStates.NotVoted && !playerState.DidVote &&
                                 PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && !x.Data.Disconnected).ToList().Count > CustomGameOptions.LatestNonVote)
                             {
                                 playerState.SetVote(252);
@@ -102,7 +102,7 @@ namespace TownOfUsEdited.ImpostorRoles.BlackmailerMod
                                 playerState.Overlay.gameObject.SetActive(true);
                                 if (PrevOverlay == null) PrevOverlay = playerState.Overlay.sprite;
                                 playerState.Overlay.sprite = Overlay;
-                                if (__instance.state != MeetingHud.VoteStates.Animating && role.ShookAlready == false)
+                                if (__instance.state != MeetingHud.MeetingStates.Animating && role.ShookAlready == false)
                                 {
                                     role.ShookAlready = true;
                                     (__instance as MonoBehaviour).StartCoroutine(Effects.SwayX(playerState.transform));

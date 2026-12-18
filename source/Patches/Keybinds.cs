@@ -66,13 +66,13 @@ namespace TownOfUsEdited
         {
             if (PlayerControl.LocalPlayer.Data.IsDead) return;
             if (PlayerControl.LocalPlayer.IsJailed()) return;
-            if (__instance.state == MeetingHud.VoteStates.Discussion) return;
+            if (__instance.state == MeetingHud.MeetingStates.Discussion) return;
             var role = Role.GetRole(PlayerControl.LocalPlayer);
 
             foreach (var player in __instance.playerStates)
             {
                 if (!HighlightedPlayer) break;
-                if (player.TargetPlayerId == HighlightedPlayer.TargetPlayerId)
+                if (player.PlayerId == HighlightedPlayer.PlayerId)
                 {
                     player.SetHighlighted(true);
                 }
@@ -98,9 +98,9 @@ namespace TownOfUsEdited
                 }
 
                 var buttonsDict = (guesser as IGuesser).Buttons;
-                var players = __instance.playerStates.Where(x => buttonsDict.ContainsKey(x.TargetPlayerId)
-                                                && buttonsDict[x.TargetPlayerId] != (null, null, null, null)
-                                                && x.TargetPlayerId != role.Player.PlayerId).ToList();
+                var players = __instance.playerStates.Where(x => buttonsDict.ContainsKey(x.PlayerId)
+                                                && buttonsDict[x.PlayerId] != (null, null, null, null)
+                                                && x.PlayerId != role.Player.PlayerId).ToList();
 
                 if (ReInput.players.GetPlayer(0).GetButtonDown("ToU cycle players"))
                 {
@@ -111,15 +111,15 @@ namespace TownOfUsEdited
                 if (!HighlightedPlayer) return;
                 if (ReInput.players.GetPlayer(0).GetButtonDown("ToU cycle +"))
                 {
-                    (guesser as IGuesser).Buttons[HighlightedPlayer.TargetPlayerId].Item2.GetComponent<PassiveButton>().OnClick.Invoke();
+                    (guesser as IGuesser).Buttons[HighlightedPlayer.PlayerId].Item2.GetComponent<PassiveButton>().OnClick.Invoke();
                 }
                 else if (ReInput.players.GetPlayer(0).GetButtonDown("ToU cycle -"))
                 {
-                    (guesser as IGuesser).Buttons[HighlightedPlayer.TargetPlayerId].Item1.GetComponent<PassiveButton>().OnClick.Invoke();
+                    (guesser as IGuesser).Buttons[HighlightedPlayer.PlayerId].Item1.GetComponent<PassiveButton>().OnClick.Invoke();
                 }
                 else if (ReInput.players.GetPlayer(0).GetButtonDown("ToU confirm"))
                 {
-                    (guesser as IGuesser).Buttons[HighlightedPlayer.TargetPlayerId].Item3.GetComponent<PassiveButton>().OnClick.Invoke();
+                    (guesser as IGuesser).Buttons[HighlightedPlayer.PlayerId].Item3.GetComponent<PassiveButton>().OnClick.Invoke();
                 }
             }
         }

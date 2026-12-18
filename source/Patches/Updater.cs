@@ -29,6 +29,7 @@ namespace TownOfUsEdited
                 var auVersion = Version.Parse(Application.version);
 
                 var data = GetVersioning().FirstOrDefault(x => x.ModVersion.Equals(TownOfUsEdited.VersionString));
+                var broadcastVersion = Constants.GetBroadcastVersion();
                 if (data != null)
                 {
                     var RequiredVersions = new Dictionary<Version, AuSupport>();
@@ -37,16 +38,35 @@ namespace TownOfUsEdited
                         RequiredVersions.Add(Version.Parse(pair.Key), (AuSupport)pair.Value);
                     }
 
-                    if (!RequiredVersions.TryGetValue(auVersion, out var support) || support is AuSupport.Broken)
+                    if (!RequiredVersions.TryGetValue(auVersion, out var support))
+                    {
+                        var mainInfo = $"Town of Us Edited {TownOfUsEdited.VersionString} <i>should</i> work fine, but support is unknown.";
+                        string info =
+                            $"ALERT\n{mainInfo}\nRunning AU v{Application.version}"
+                            + "\nvisit Github or Discord for any help";
+                        TwitchManager man = TwitchManager.Instance;
+                        ModUpdater.InfoPopup = UnityEngine.Object.Instantiate(man.TwitchPopup);
+                        ModUpdater.InfoPopup.TextAreaTMP.fontSize *= 0.68f;
+                        ModUpdater.InfoPopup.TextAreaTMP.enableAutoSizing = true;
+                        ModUpdater.InfoPopup.Show(info);
+                        ModUpdater.InfoPopup.StartCoroutine(Effects.Lerp(0.01f,
+                            new Action<float>((p) => { ModUpdater.setPopupText(info); })));
+                        ModUpdater.AuVersionSupported = AuSupport.Unknown;
+                        PluginSingleton<TownOfUsEdited>.Instance.Log.LogMessage(
+                            $"Current AU Version is {Application.version} ({broadcastVersion}) | Tou Support: {AuSupport.Unknown}");
+
+                        return;
+                    }
+                    else if (support is AuSupport.Broken)
                     {
                         string action = auVersion > RequiredVersions.Keys.Max() ? "downgrade" : "update";
                         var neededVersions = RequiredVersions.Where(x => x.Value is AuSupport.Preferred)
                             .Select(y => y.Key.ToString()).ToArray();
                         var mainInfo = neededVersions.Count() > 1
-                            ? $"Town of Us Edited{TownOfUsEdited.VersionString} requires one of the following Among Us versions: {string.Join(",", neededVersions)}!"
-                            : $"Town of Us Edited{TownOfUsEdited.VersionString} requires Among Us v{neededVersions.First()}!";
+                            ? $"Town of Us Edited {TownOfUsEdited.VersionString} requires one of the following Among Us versions: {string.Join(",", neededVersions)}!"
+                            : $"Town of Us Edited {TownOfUsEdited.VersionString} requires Among Us v{neededVersions.First()}!";
                         string info =
-                            $"ALERT\n{mainInfo}\nyou have {Application.version}\nPlease {action} Among Us!"
+                            $"ALERT\n{mainInfo}\nRunning AU v{Application.version}\nPlease {action} Among Us!"
                             + "\nvisit Github or Discord for any help";
                         TwitchManager man = TwitchManager.Instance;
                         ModUpdater.InfoPopup = UnityEngine.Object.Instantiate(man.TwitchPopup);
@@ -57,7 +77,7 @@ namespace TownOfUsEdited
                             new Action<float>((p) => { ModUpdater.setPopupText(info); })));
                         ModUpdater.AuVersionSupported = AuSupport.Broken;
                         PluginSingleton<TownOfUsEdited>.Instance.Log.LogMessage(
-                            $"Current AU Version is {Application.version} | Tou Support: {AuSupport.Broken}");
+                            $"Current AU Version is {Application.version} ({broadcastVersion}) | Tou Support: {AuSupport.Broken}");
 
                         return;
                     }
@@ -67,8 +87,8 @@ namespace TownOfUsEdited
                         var neededVersions = RequiredVersions.Where(x => x.Value is AuSupport.Preferred)
                             .Select(y => y.Key.ToString()).ToArray();
                         var mainInfo = neededVersions.Count() > 1
-                            ? $"Town of Us Edited{TownOfUsEdited.VersionString} works best with the following Among Us versions: {string.Join(",", neededVersions)}."
-                            : $"Town of Us Edited{TownOfUsEdited.VersionString} works best with Among Us v{neededVersions.First()}.";
+                            ? $"Town of Us Edited {TownOfUsEdited.VersionString} works best with the following Among Us versions: {string.Join(",", neededVersions)}."
+                            : $"Town of Us Edited {TownOfUsEdited.VersionString} works best with Among Us v{neededVersions.First()}.";
                         string info =
                             $"NOTICE\n{mainInfo}\nAmong us v{Application.version} should still work, but may have issues."
                             + "\nVisit Github or Discord for additional information";
@@ -81,14 +101,13 @@ namespace TownOfUsEdited
                             new Action<float>((p) => { ModUpdater.setPopupText(info); })));
                         ModUpdater.AuVersionSupported = AuSupport.Usable;
                     }
-
                     PluginSingleton<TownOfUsEdited>.Instance.Log.LogMessage(
-                        $"Current AU Version is {Application.version} | Tou Support: {support}");
+                        $"Current AU Version is {Application.version} ({broadcastVersion}) | Tou Support: {support}");
                 }
                 else
                 {
                     PluginSingleton<TownOfUsEdited>.Instance.Log.LogMessage(
-                        $"Current AU Version is {Application.version} | Tou Support: ???");
+                        $"Current AU Version is {Application.version} ({broadcastVersion}) | Tou Support: ???");
                 }
             }
 
@@ -447,6 +466,7 @@ namespace TownOfUsEdited
     {
         Preferred,
         Usable,
-        Broken
+        Broken,
+        Unknown
     }
 }

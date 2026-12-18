@@ -23,7 +23,7 @@ namespace TownOfUsEdited.CrewmateRoles.ImitatorMod
                     {
                         foreach (var player in PlayerControl.AllPlayerControls)
                         {
-                            if (player.PlayerId == Imitate.TargetPlayerId)
+                            if (player.PlayerId == Imitate.PlayerId)
                             {
                                 imitator.ImitatePlayer = player;
                             }

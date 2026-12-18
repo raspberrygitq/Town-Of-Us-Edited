@@ -14,9 +14,9 @@ namespace TownOfUsEdited.CovenRoles.HexMasterMod
             if (!role.Player.Data.IsDead && hexed != null)
                 foreach (PlayerVoteArea pva in __instance.playerStates)
                 {
-                    if (hexed.Any(x => x == pva.TargetPlayerId))
+                    if (hexed.Any(x => x == pva.PlayerId))
                     {
-                        var player = Utils.PlayerById(pva.TargetPlayerId);
+                        var player = Utils.PlayerById(pva.PlayerId);
                         if (!player.Data.IsDead)
                             pva.NameText.text = "<color=#bf5fff>乂 </color>" + pva.NameText.text;
                     }

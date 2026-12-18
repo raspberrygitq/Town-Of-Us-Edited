@@ -37,7 +37,7 @@ namespace TownOfUsEdited.NeutralRoles.TrollMod
                     role.PauseEndCrit = true;
                     role.DeathReason = DeathReasons.Victorious;
 
-                    byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.TargetPlayerId).Is(RoleEnum.Pestilence) && x.VotedFor == ((Troll)role).TrolledPlayer.PlayerId).Select(x => x.TargetPlayerId).ToArray();
+                    byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.PlayerId).Is(RoleEnum.Pestilence) && x.VotedForId == ((Troll)role).TrolledPlayer.PlayerId).Select(x => x.PlayerId.Value).ToArray();
                     var pk = new PlayerMenu((x) =>
                     {
                         Utils.RpcMultiMurderPlayer(((Troll)role).Player, x);

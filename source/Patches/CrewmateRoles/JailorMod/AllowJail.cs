@@ -19,8 +19,8 @@ namespace TownOfUsEdited.CrewmateRoles.JailorMod
             {
                 if (!PlayerControl.LocalPlayer.Is(RoleEnum.Jailor)) return true;
                 var role = Role.GetRole<Jailor>(PlayerControl.LocalPlayer);
-                if (__instance.Parent.state == MeetingHud.VoteStates.Proceeding ||
-                    __instance.Parent.state == MeetingHud.VoteStates.Results)
+                if (__instance.Parent.state == MeetingHud.MeetingStates.Proceeding ||
+                    __instance.Parent.state == MeetingHud.MeetingStates.Results)
                     return false;
 
                 if (__instance == role.Jailed)

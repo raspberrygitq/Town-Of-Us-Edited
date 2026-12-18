@@ -1612,7 +1612,7 @@ namespace TownOfUsEdited
                                                         foreach (var voteArea in MeetingHud.Instance.playerStates)
                                                         {
                                                             var bmer = (Blackmailer)role;
-                                                            if (voteArea.TargetPlayerId == bmer.Blackmailed.PlayerId)
+                                                            if (voteArea.PlayerId == bmer.Blackmailed.PlayerId)
                                                             {
                                                                 if (BlackmailMeetingUpdate.PrevXMark != null && BlackmailMeetingUpdate.PrevOverlay != null)
                                                                 {
@@ -1638,10 +1638,10 @@ namespace TownOfUsEdited
                             case CustomRPC.SetSwaps:
                                 readSByte = reader.ReadSByte();
                                 SwapVotes.Swap1 =
-                                    MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == readSByte);
+                                    MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == readSByte);
                                 readSByte2 = reader.ReadSByte();
                                 SwapVotes.Swap2 =
-                                    MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == readSByte2);
+                                    MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == readSByte2);
                                 PluginSingleton<TownOfUsEdited>.Instance.Log.LogMessage("Bytes received - " + readSByte + " - " +
                                                                                   readSByte2);
                                 break;
@@ -2341,7 +2341,7 @@ namespace TownOfUsEdited
                                 {
                                     phantomWinner.Caught = true;
                                     if (!PlayerControl.LocalPlayer.Is(RoleEnum.Phantom) || MeetingHud.Instance) return;
-                                    byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.TargetPlayerId).Is(RoleEnum.Pestilence)).Select(x => x.TargetPlayerId).ToArray();
+                                    byte[] toKill = MeetingHud.Instance.playerStates.Where(x => !Utils.PlayerById(x.PlayerId).Is(RoleEnum.Pestilence)).Select(x => x.PlayerId.Value).ToArray();
                                     Role.GetRole(PlayerControl.LocalPlayer).PauseEndCrit = true;
                                     var pk = new PlayerMenu((x) =>
                                     {

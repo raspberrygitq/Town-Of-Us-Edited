@@ -14,7 +14,7 @@ namespace TownOfUsEdited.CrewmateRoles.OracleMod
                 int accuracy = (int)role.Accuracy;
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     if (player == role.Confessor)
                     {
                         if (role.RevealedFaction == Faction.Crewmates && !role.Player.Is(Faction.Madmates)) state.NameText.text += $"<size=75%>{Palette.CrewmateBlue.ToTextColor()} ({accuracy}% Crew)</color></size>";
